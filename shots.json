@@ -1,0 +1,7 @@
+[
+  { "name": "dashboard", "url": "#/dashboard", "viewport": { "width": 1280, "height": 900 } },
+  { "name": "transactions", "url": "#/transactions", "viewport": { "width": 1280, "height": 900 } },
+  { "name": "budgets-goals", "url": "#/budgets", "viewport": { "width": 1280, "height": 1000 } },
+  { "name": "reports", "url": "#/reports", "viewport": { "width": 1280, "height": 1000 } },
+  { "name": "dashboard-phone", "url": "#/dashboard", "viewport": { "width": 390, "height": 844 } }
+]

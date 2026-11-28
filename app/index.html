@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Rapi — Anggaran rumah tangga</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard"><span class="brand-mark">r.</span><span>rapi<span class="brand-dot">.</span><small>uang rumah tangga</small></span></a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <a href="#/dashboard" data-nav="dashboard"><span class="nav-icon">▦</span>Ringkasan</a>
+        <a href="#/transactions" data-nav="transactions"><span class="nav-icon">↕</span>Transaksi</a>
+        <a href="#/budgets" data-nav="budgets"><span class="nav-icon">◷</span>Anggaran</a>
+        <a href="#/reports" data-nav="reports"><span class="nav-icon">▥</span>Laporan</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-label">PERIODE AKTIF</div><div class="period-card"><span class="period-icon">◷</span><div><strong id="sidebar-month">November 2026</strong><small>Anggaran bulanan</small></div><span class="period-arrow">⌄</span></div><div class="profile"><div class="avatar">KA</div><div><strong>Keluarga Andini</strong><small>Rumah tangga</small></div><span class="profile-more">···</span></div></div>
+    </aside>
+    <main id="app" class="main-content"></main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <a href="#/dashboard" data-nav="dashboard"><span>▦</span>Ringkasan</a><a href="#/transactions" data-nav="transactions"><span>↕</span>Transaksi</a><a href="#/budgets" data-nav="budgets"><span>◷</span>Anggaran</a><a href="#/reports" data-nav="reports"><span>▥</span>Laporan</a>
+  </nav>
+</body>
+</html>
