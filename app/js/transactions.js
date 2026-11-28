@@ -1,7 +1,7 @@
 import { categories } from './data.js';
-import { escapeHtml, monthLabel, rupiah } from './format.js';
+import { dateLabel, escapeHtml, monthLabel, rupiah } from './format.js';
 import { monthlyTransactions } from './metrics.js';
-import { category, header, transactionRows } from './components.js';
+import { category, header } from './components.js';
 
 function modal(item = null) {
   const options = categories.map((cat) => `<option value="${cat.id}" ${item?.category === cat.id ? 'selected' : ''}>${cat.icon} ${cat.name}</option>`).join('');
@@ -12,7 +12,7 @@ export function transactionsPage(state, month, filter, editing) {
   const monthItems = monthlyTransactions(state.transactions, month).filter((item) => filter === 'all' || item.category === filter || (filter === 'income' && item.type === 'income'));
   const sorted = [...monthItems].sort((a, b) => b.date.localeCompare(a.date));
   const cats = categories.map((cat) => `<option value="${cat.id}" ${filter === cat.id ? 'selected' : ''}>${cat.name}</option>`).join('');
-  const list = sorted.length ? transactionRows(sorted, 100, true) : `<div class="empty-state"><span>◌</span><strong>Belum ada transaksi di periode ini</strong><p>Coba ubah filter atau catat transaksi pertamamu.</p><button class="button button-primary" data-new>＋ Tambah transaksi</button></div>`;
+  const list = sorted.length ? sorted.map((item) => { const cat = item.type === 'income' ? { name: 'Pemasukan', icon: '↗', color: '#5c9b74' } : category(item.category); return `<div class="transaction-row table-row"><div class="table-title"><span class="cat-icon" style="--cat:${cat.color}">${cat.icon}</span><div class="transaction-info"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.note || (item.type === 'income' ? 'Pemasukan keluarga' : 'Pengeluaran keluarga'))}</small></div></div><span class="table-category">${cat.name}</span><span class="table-date">${dateLabel(item.date)}</span><span class="transaction-amount ${item.type}">${item.type === 'income' ? '+' : '−'}${rupiah(item.amount)}</span><button class="icon-button row-edit" data-edit="${item.id}" aria-label="Ubah transaksi">···</button></div>`; }).join('') : `<div class="empty-state"><span>◌</span><strong>Belum ada transaksi di periode ini</strong><p>Coba ubah filter atau catat transaksi pertamamu.</p><button class="button button-primary" data-new>＋ Tambah transaksi</button></div>`;
   return `${header('Transaksi', 'Semua pemasukan dan pengeluaran keluarga tercatat rapi.', '<button class="button button-primary" data-new>＋ Tambah transaksi</button>')}<section class="panel transaction-page"><div class="filter-bar"><label class="filter-control"><span>◷</span><select id="month-filter">${[...new Set(state.transactions.map((item) => item.date.slice(0, 7)))].sort().reverse().map((m) => `<option value="${m}" ${m === month ? 'selected' : ''}>${monthLabel(m)}</option>`).join('')}</select></label><label class="filter-control"><span>⌄</span><select id="category-filter"><option value="all">Semua kategori</option><option value="income" ${filter === 'income' ? 'selected' : ''}>Pemasukan</option>${cats}</select></label><span class="result-count">${sorted.length} transaksi</span></div><div class="transaction-table-head"><span>TRANSAKSI</span><span>KATEGORI</span><span>TANGGAL</span><span>JUMLAH</span><span></span></div><div class="full-transactions">${list}</div></section>${editing !== undefined ? modal(editing) : ''}`;
 }
 
